@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Local Loop</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f8f6;
+      color: #111;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    header {
+      background: white;
+      padding: 25px 0;
+      border-bottom: 1px solid #e5e5e5;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    .nav-links a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #000;
+    }
+
+    .hero {
+      padding: 100px 0;
+      text-align: center;
+      background: linear-gradient(to bottom, #ffffff, #f4f4f2);
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -2px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 750px;
+      margin: auto;
+      color: #555;
+      margin-bottom: 35px;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: black;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #222;
+    }
+
+    .btn-secondary {
+      border: 1px solid #ccc;
+      color: #111;
+      background: white;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f1f1;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #666;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .feature-card h3 {
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .price-card {
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      text-align: center;
+    }
+
+    .price-card.featured {
+      border: 2px solid black;
+      transform: scale(1.03);
+    }
+
+    .price-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .dimensions {
+      color: #777;
+      margin-bottom: 20px;
+    }
+
+    .price {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .price-card ul {
+      list-style: none;
+      margin-bottom: 30px;
+    }
+
+    .price-card li {
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    .design-services {
+      background: white;
+      border-radius: 24px;
+      padding: 50px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .design-services ul {
+      list-style: none;
+      margin-top: 20px;
+    }
+
+    .design-services li {
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .cta {
+      background: black;
+      color: white;
+      text-align: center;
+      border-radius: 30px;
+      padding: 80px 40px;
+    }
+
+    .cta h2 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      max-width: 700px;
+      margin: auto;
+      margin-bottom: 30px;
+      color: #ddd;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      color: #777;
+      font-size: 0.95rem;
+    }
+
+    @media(max-width: 768px) {
+      .hero h1 {
+        font-size: 2.7rem;
+      }
+
+      .section-title h2 {
+        font-size: 2rem;
+      }
+
+      .cta h2 {
+        font-size: 2rem;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav-links a {
+        margin: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">The Local Loop</div>
+
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#design">Design Services</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Premium Local Advertising That Gets Seen</h1>
+
+      <p>
+        Reach 5,000 carefully selected high-income homes with a modern,
+        premium advertising mailer designed to help your business stand out.
+      </p>
+
+      <div class="btn-group">
+        <a href="#contact" class="btn btn-primary">Reserve Your Spot</a>
+        <a href="#pricing" class="btn btn-secondary">View Pricing</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Why Businesses Choose The Local Loop</h2>
+
+        <p>
+          Our mailers are designed more like modern neighborhood newsletters
+          than crowded traditional ad flyers.
+        </p>
+      </div>
+
+      <div class="features">
+
+        <div class="feature-card">
+          <h3>More Space, Less Clutter</h3>
+          <p>
+            Fewer businesses featured means your ad gets more visibility and attention.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Modern Premium Design</h3>
+          <p>
+            Clean, aesthetic layouts that feel professional and trustworthy.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Exclusive Industry Placement</h3>
+          <p>
+            Only ONE business per industry is featured in each mailer.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <h3>QR Codes Included</h3>
+          <p>
+            Drive customers directly to your website, booking page, or menu.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Available Ad Spaces</h2>
+
+        <p>
+          Premium placements with limited availability.
+        </p>
+      </div>
+
+      <div class="pricing">
+
+        <div class="price-card">
+          <h3>Front Small Ad</h3>
+
+          <div class="dimensions">
+            2.8 x 1.88 in
+          </div>
+
+          <div class="price">
+            $350/mo
+          </div>
+
+          <ul>
+            <li>Front placement</li>
+            <li>QR code included</li>
+            <li>Premium design layout</li>
+          </ul>
+
+          <a href="#contact" class="btn btn-primary">
+            Reserve
+          </a>
+        </div>
+
+        <div class="price-card">
+          <h3>Back Medium Ad</h3>
+
+          <div class="dimensions">
+            3.41 x 2.81 in
+          </div>
+
+          <div class="price">
+            $400/mo
+          </div>
+
+          <ul>
+            <li>More ad space</li>
+            <li>High visibility</li>
+            <li>QR code included</li>
+          </ul>
+
+          <a href="#contact" class="btn btn-primary">
+            Reserve
+          </a>
+        </div>
+
+        <div class="price-card featured">
+          <h3>Large Featured Ad</h3>
+
+          <div class="dimensions">
+            4.85 x 3.84 in
+          </div>
+
+          <div class="price">
+            $650/mo
+          </div>
+
+          <ul>
+            <li>Largest ad placement</li>
+            <li>ONLY one available</li>
+            <li>Maximum visibility</li>
+          </ul>
+
+          <a href="#contact" class="btn btn-primary">
+            Reserve
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="design">
+    <div class="container">
+
+      <div class="design-services">
+
+        <h2>Optional Ad Design Services</h2>
+
+        <p>
+          Need help designing your ad? We can create a professional ad for you.
+        </p>
+
+        <ul>
+          <li>Small Ad Design — $50</li>
+          <li>Medium Ad Design — $100</li>
+          <li>Large Ad Design — $150</li>
+        </ul>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+
+      <div class="cta">
+        <h2>Reserve Your Spot Before July Launch</h2>
+
+        <p>
+          Spots are limited due to our exclusive industry policy.
+          Contact us today to request layout examples or schedule a meeting.
+        </p>
+
+        <a href="mailto:your@email.com" class="btn btn-secondary">
+          Contact Us
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 The Local Loop. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
